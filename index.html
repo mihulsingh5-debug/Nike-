@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STRIDE LABS | Performance Footwear & Streetwear</title>
+  <style>
+    :root {
+      --accent: #ff4d2d;
+      --accent-glow: rgba(255, 77, 45, 0.35);
+      --bg: #08080a;
+      --surface: #121216;
+      --surface-2: #1b1b22;
+      --border: #272730;
+      --text: #f4f4f6;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.5; }
+    button { cursor: pointer; border: none; outline: none; font-family: inherit; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(8, 8, 10, 0.85); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1140px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { font-weight: 900; font-size: 20px; letter-spacing: 2px; display: flex; align-items: center; gap: 8px; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 24px; font-size: 14px; color: var(--muted); }
+    .nav-links a { color: inherit; text-decoration: none; transition: 0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .cart-btn {
+      background: var(--surface-2); color: #fff; border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      display: flex; align-items: center; gap: 8px; transition: 0.2s;
+    }
+    .cart-btn:hover { border-color: var(--accent); }
+    .badge-count {
+      background: var(--accent); color: #fff; font-size: 11px; font-weight: 800;
+      padding: 2px 7px; border-radius: 999px;
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1140px; margin: 0 auto; padding: 48px 20px 60px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center;
+    }
+    .eyebrow {
+      display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--accent);
+      background: rgba(255, 77, 45, 0.12); border: 1px solid rgba(255, 77, 45, 0.3);
+      padding: 6px 12px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 64px); font-weight: 900; line-height: 1.04;
+      letter-spacing: -1.5px; text-transform: uppercase;
+    }
+    .hero p { color: var(--muted); font-size: 15px; margin: 18px 0 26px; max-width: 470px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-primary {
+      background: var(--accent); color: #fff; font-weight: 700; font-size: 14px;
+      padding: 14px 26px; border-radius: 12px; box-shadow: 0 10px 30px var(--accent-glow);
+      transition: transform 0.2s, background 0.3s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-ghost {
+      background: var(--surface); color: #fff; border: 1px solid var(--border);
+      font-weight: 600; font-size: 14px; padding: 14px 22px; border-radius: 12px;
+    }
+
+    /* Interactive Hero Shoe Stage */
+    .stage {
+      position: relative; background: radial-gradient(circle at center, var(--accent-glow), transparent 68%), var(--surface);
+      border: 1px solid var(--border); border-radius: 28px; padding: 30px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 360px; overflow: hidden;
+    }
+    .watermark {
+      position: absolute; font-size: 110px; font-weight: 900; letter-spacing: 6px;
+      color: rgba(255,255,255,0.03); user-select: none; pointer-events: none;
+    }
+    .shoe-svg {
+      width: 100%; max-width: 340px; filter: drop-shadow(0 25px 25px rgba(0,0,0,0.7));
+      animation: float 3.5s ease-in-out infinite; transition: 0.4s ease;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(-6deg); }
+      50% { transform: translateY(-12px) rotate(-3deg); }
+    }
+    .swatches { display: flex; gap: 12px; margin-top: 22px; z-index: 2; }
+    .swatch {
+      width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent;
+      transition: transform 0.2s;
+    }
+    .swatch.active { border-color: #fff; transform: scale(1.2); }
+    .model-tag { margin-top: 12px; font-size: 12px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+
+    /* Marquee Strip */
+    .ticker {
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      background: var(--surface); padding: 12px 0; overflow: hidden; white-space: nowrap;
+    }
+    .ticker-track { display: inline-block; animation: scroll 18s linear infinite; font-size: 12px; font-weight: 800; letter-spacing: 2px; color: var(--muted); }
+    @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* Catalog Section */
+    .section { max-width: 1140px; margin: 0 auto; padding: 60px 20px; }
+    .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 28px; }
+    .sec-head h2 { font-size: 28px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.5px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; transition: 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 20px; transition: transform 0.25s, border-color 0.25s; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card:hover { transform: translateY(-5px); border-color: var(--accent); }
+    .card-art {
+      height: 150px; border-radius: 14px; background: var(--surface-2);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 16px; position: relative;
+    }
+    .pill-tag {
+      position: absolute; top: 10px; left: 10px; font-size: 10px; font-weight: 800;
+      background: rgba(0,0,0,0.6); color: #fff; padding: 4px 8px; border-radius: 6px; text-transform: uppercase;
+    }
+    .card h3 { font-size: 17px; font-weight: 800; }
+    .card p { font-size: 13px; color: var(--muted); margin: 4px 0 14px; }
+    .sizes { display: flex; gap: 6px; margin-bottom: 16px; }
+    .size-chip {
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+      padding: 4px 9px; border-radius: 6px; font-size: 11px; font-weight: 700;
+    }
+    .size-chip.selected { border-color: var(--accent); color: #fff; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; }
+    .price { font-size: 18px; font-weight: 900; }
+    .add-btn {
+      background: #fff; color: #08080a; font-weight: 800; font-size: 12px;
+      padding: 9px 14px; border-radius: 10px; transition: 0.2s;
+    }
+    .add-btn:hover { background: var(--accent); color: #fff; }
+
+    /* Slide-Out Cart Drawer */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 90;
+      display: none; justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: 100%; max-width: 380px; background: var(--surface); height: 100%;
+      border-left: 1px solid var(--border); padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .cart-items { flex: 1; overflow-y: auto; margin: 18px 0; display: flex; flex-direction: column; gap: 12px; }
+    .cart-row {
+      background: var(--surface-2); padding: 12px; border-radius: 12px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 13px;
+    }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding-top: 28px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-wrap">
+      <div class="logo">STRIDE<span>//</span>LABS</div>
+      <nav class="nav-links">
+        <a href="#drops">New Drops</a>
+        <a href="#drops">Running</a>
+        <a href="#drops">Streetwear</a>
+      </nav>
+      <button class="cart-btn" onclick="toggleCart(true)">
+        Bag <span class="badge-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <span class="eyebrow">Limited Drop • 2026 Edition</span>
+      <h1>Engineered For Zero Gravity.</h1>
+      <p>Ultra-light carbon plate cushioning meets street-ready silhouettes. Switch colorways below to preview the flagship Air-X Pulse.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="addHeroToCart()">Add Flagship — ₹7,999</button>
+        <a href="#drops" class="btn-ghost" style="text-decoration:none;">Explore Collection</a>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="watermark">AIR-X</div>
+      <!-- Custom Vector Sneaker -->
+      <svg class="shoe-svg" viewBox="0 0 420 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M35 155C65 152 105 125 140 90C165 65 190 52 215 62C235 70 245 95 275 102C315 112 365 115 385 138C398 153 388 175 355 178H55C32 178 20 158 35 155Z" fill="#1E1E26" stroke="#3F3F4E" stroke-width="3"/>
+        <path id="shoeAccent" d="M85 145C145 142 210 112 268 95C245 125 190 155 95 160L85 145Z" fill="#ff4d2d"/>
+        <path d="M32 168H378C384 176 376 188 355 188H52C34 188 26 177 32 168Z" fill="#F4F4F6"/>
+        <rect x="255" y="172" width="58" height="10" rx="5" id="airPod" fill="#ff4d2d"/>
+      </svg>
+
+      <div class="swatches">
+        <button class="swatch active" style="background:#ff4d2d;" onclick="setTheme('#ff4d2d','rgba(255,77,45,0.35)','Crimson Volt',this)"></button>
+        <button class="swatch" style="background:#00e5a8;" onclick="setTheme('#00e5a8','rgba(0,229,168,0.32)','Cyber Mint',this)"></button>
+        <button class="swatch" style="background:#38bdf8;" onclick="setTheme('#38bdf8','rgba(56,189,248,0.35)','Glacier Blue',this)"></button>
+        <button class="swatch" style="background:#facc15;" onclick="setTheme('#facc15','rgba(250,204,21,0.32)','Solar Gold',this)"></button>
+      </div>
+      <div class="model-tag" id="colorName">Colorway: Crimson Volt</div>
+    </div>
+  </section>
+
+  <!-- Running Ticker -->
+  <div class="ticker">
+    <div class="ticker-track">
+      FREE EXPRESS SHIPPING ACROSS INDIA &nbsp;•&nbsp; CARBON-PLATE ENERGY RETURN &nbsp;•&nbsp; 14-DAY EASY RETURNS &nbsp;•&nbsp; LIMITED EDITION DROPS &nbsp;•&nbsp;
+      FREE EXPRESS SHIPPING ACROSS INDIA &nbsp;•&nbsp; CARBON-PLATE ENERGY RETURN &nbsp;•&nbsp; 14-DAY EASY RETURNS &nbsp;•&nbsp; LIMITED EDITION DROPS &nbsp;•&nbsp;
+    </div>
+  </div>
+
+  <!-- Product Grid -->
+  <section class="section" id="drops">
+    <div class="sec-head">
+      <h2>Latest Drops</h2>
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+        <button class="filter-btn" onclick="filterProducts('running', this)">Running</button>
+        <button class="filter-btn" onclick="filterProducts('street', this)">Streetwear</button>
+      </div>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+  </section>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" onclick="if(event.target===this) toggleCart(false)">
+    <div class="drawer">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 style="font-size:20px;font-weight:900;">YOUR BAG</h3>
+          <button onclick="toggleCart(false)" style="background:none;color:#fff;font-size:20px;">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+          <p style="color:var(--muted);font-size:14px;">Your bag is empty.</p>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--border);padding-top:16px;">
+        <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:14px;">
+          <span>Total</span>
+          <span id="cartTotal">₹0</span>
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="checkoutWhatsApp()">Checkout via WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      { id: 1, name: "Air-X Pulse", cat: "running", tag: "Bestseller", price: 7999, desc: "Carbon-infused midsole for marathon speed.", color: "#ff4d2d" },
+      { id: 2, name: "Vortex Low '26", cat: "street", tag: "New Drop", price: 6499, desc: "Premium suede & breathable mesh upper.", color: "#00e5a8" },
+      { id: 3, name: "Nitro Stride Pro", cat: "running", tag: "Pro Gear", price: 8999, desc: "Featherweight foam with high-grip outsole.", color: "#38bdf8" },
+      { id: 4, name: "Shadow High OG", cat: "street", tag: "Limited", price: 7299, desc: "Ankle-lock street silhouette with reflective trim.", color: "#facc15" }
+    ];
+
+    let selectedSizes = { 1: "UK 9", 2: "UK 9", 3: "UK 9", 4: "UK 9" };
+    let currentColor = "Crimson Volt";
+    let cart = [];
+
+    function setTheme(hex, glow, label, el) {
+      document.documentElement.style.setProperty('--accent', hex);
+      document.documentElement.style.setProperty('--accent-glow', glow);
+      document.getElementById('shoeAccent').setAttribute('fill', hex);
+      document.getElementById('airPod').setAttribute('fill', hex);
+      document.getElementById('colorName').textContent = "Colorway: " + label;
+      currentColor = label;
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function renderProducts(filter = "all") {
+      const grid = document.getElementById("productGrid");
+      const list = filter === "all" ? products : products.filter(p => p.cat === filter);
+      grid.innerHTML = list.map(p => `
+        <div class="card">
+          <div>
+            <div class="card-art">
+              <span class="pill-tag">${p.tag}</span>
+              <svg width="180" height="95" viewBox="0 0 420 220" fill="none">
+                <path d="M35 155C65 152 105 125 140 90C165 65 190 52 215 62C235 70 245 95 275 102C315 112 365 115 385 138C398 153 388 175 355 178H55C32 178 20 158 35 155Z" fill="#272732"/>
+                <path d="M85 145C145 142 210 112 268 95C245 125 190 155 95 160L85 145Z" fill="${p.color}"/>
+                <path d="M32 168H378C384 176 376 188 355 188H52C34 188 26 177 32 168Z" fill="#F4F4F6"/>
+              </svg>
+            </div>
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+            <div class="sizes">
+              ${["UK 7","UK 8","UK 9","UK 10"].map(sz => `
+                <button class="size-chip ${selectedSizes[p.id]===sz?'selected':''}" onclick="pickSize(${p.id},'${sz}','${filter}')">${sz}</button>
+              `).join("")}
+            </div>
+          </div>
+          <div class="card-foot">
+            <span class="price">₹${p.price.toLocaleString('en-IN')}</span>
+            <button class="add-btn" onclick="addToCart(${p.id})">+ Add to Bag</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function pickSize(id, sz, filter) {
+      selectedSizes[id] = sz;
+      renderProducts(filter);
+    }
+
+    function filterProducts(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts(cat);
+    }
+
+    function addHeroToCart() {
+      cart.push({ name: "Air-X Pulse (" + currentColor + ")", size: "UK 9", price: 7999 });
+      updateCart();
+      toggleCart(true);
+    }
+
+    function addToCart(id) {
+      const item = products.find(p => p.id === id);
+      cart.push({ name: item.name, size: selectedSizes[id], price: item.price });
+      updateCart();
+      toggleCart(true);
+    }
+
+    function removeItem(idx) {
+      cart.splice(idx, 1);
+      updateCart();
+    }
+
+    function updateCart() {
+      document.getElementById("cartCount").textContent = cart.length;
+      const box = document.getElementById("cartItems");
+      if (!cart.length) {
+        box.innerHTML = '<p style="color:var(--muted);font-size:14px;">Your bag is empty.</p>';
+        document.getElementById("cartTotal").textContent = "₹0";
+        return;
+      }
+      let total = 0;
+      box.innerHTML = cart.map((c, i) => {
+        total += c.price;
+        return `
+          <div class="cart-row">
+            <div>
+              <strong>${c.name}</strong>
+              <div style="color:var(--muted);font-size:12px;">Size: ${c.size} • ₹${c.price.toLocaleString('en-IN')}</div>
+            </div>
+            <button onclick="removeItem(${i})" style="background:none;color:#ff4d2d;font-weight:700;">Remove</button>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("cartTotal").textContent = "₹" + total.toLocaleString('en-IN');
+    }
+
+    function toggleCart(open) {
+      document.getElementById("cartBackdrop").classList.toggle("open", open);
+    }
+
+    function checkoutWhatsApp() {
+      if (!cart.length) return;
+      const lines = cart.map((c, i) => `${i+1}. ${c.name} (${c.size}) - ₹${c.price}`).join("%0A");
+      const total = cart.reduce((s, c) => s + c.price, 0);
+      window.open(`https://wa.me/919999999999?text=Hi%2C%20I%20want%20to%20order%3A%0A${lines}%0ATotal%3A%20%E2%82%B9${total}`, "_blank");
+    }
+
+    renderProducts();
+  </script>
+</body>
+  </html>
+  
